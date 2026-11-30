@@ -1,0 +1,28 @@
+Third party components
+
+The source under vendor/dwsim_mcp/src is the upstream DWSIM MCP
+server from DanWBR/dwsim10, tag v10.2.14, tools/DWSIM.MCPServer.
+Repository: https://github.com/DanWBR/dwsim10
+Source: https://github.com/DanWBR/dwsim10/tree/v10.2.14/tools/DWSIM.MCPServer
+Licence: GNU General Public License version 3. The complete upstream licence
+is included at vendor/dwsim_mcp/LICENSE. The source_manifest.json records the
+exact file hashes distributed with this package.
+
+setup.ps1 compiles these source files against the official DWSIM desktop
+assemblies. It copies the desktop dependency manifest for runtime assembly
+resolution and creates a framework-dependent runtime configuration. These are
+packaging steps. One small source patch sets Console.InputEncoding and
+Console.OutputEncoding to UTF-8 at the start of Program.Main, before stdout
+is captured. This makes JSON-RPC pipes deterministic on Windows, including
+property names containing non-ASCII characters. No simulation equations or
+tool logic were changed. See vendor/dwsim_mcp/UTF8_PATCH.txt.
+
+DWSIM 10.2.14 for Windows x64 and Microsoft .NET SDK 10.0.403 are downloaded
+separately from their official release locations. Their archive hashes are
+checked before extraction. Neither upstream binary distribution is included
+in this companion code package. Keep the licence and notice files included
+with those distributions. The SDK is used as a task-local compiler and runtime.
+
+Ollama and the Qwen model are separate downloads governed by their own
+licences. No model weights, Ollama executables or private API credentials are
+included here.

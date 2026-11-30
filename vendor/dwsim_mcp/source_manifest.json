@@ -1,0 +1,88 @@
+{
+  "local_patch": "UTF8_PATCH.txt",
+  "files": [
+    {
+      "sha256": "E87EDD594EC7771850860802D39FC29C483D2F43A6C5F2B832D133E69CC8753D",
+      "path": "src/McpFlowsheet.cs"
+    },
+    {
+      "sha256": "7BEA65573D79FA7233EC37664786808B03875522DDDB6BBFFC34701428242A2B",
+      "path": "src/Program.cs"
+    },
+    {
+      "sha256": "7EBC112ECEC6B5FCD3EC5F910E1F6CDE7A8CF69AEE7D253E77792C23EA361607",
+      "path": "src/Rpc/JsonRpcDispatcher.cs"
+    },
+    {
+      "sha256": "C324EC1BDCB3C80DF86FBB6F753E61E7199822BCEFEA4D194132BC23259EA17E",
+      "path": "src/Rpc/JsonRpcMessage.cs"
+    },
+    {
+      "sha256": "9423C5977F489C91DFC652ACD960C6F55778982DC7110B4BE46C38C954842340",
+      "path": "src/Sessions/DynamicsJobManager.cs"
+    },
+    {
+      "sha256": "9F9C3E77884533ED4A140E2C695C9AB6733A9FC210ECC71690CA01C723CE96A1",
+      "path": "src/Sessions/SessionManager.cs"
+    },
+    {
+      "sha256": "D1A95EA5D960B87649BA99AEAF3F1B0554A74EBAA9E1F63683F34B5F65D13E79",
+      "path": "src/Tools/Dynamics/DynamicsTools.cs"
+    },
+    {
+      "sha256": "CA0B4F66DD9EAB4FAEAD00850D48EA77F953475FC8ABDE4665596870794BBCA6",
+      "path": "src/Tools/FindingsJson.cs"
+    },
+    {
+      "sha256": "4C78C8A8B78B7BA9C3D732CADC4EB8D6C54ABF3570A4F2E79F119F3714D6BC15",
+      "path": "src/Tools/Flowsheet/FlowsheetTools.cs"
+    },
+    {
+      "sha256": "F4156FFE11B3B21A6DC1D3238241FEFFBA50B3EA615FCEAC27A0C4D5C5F452B3",
+      "path": "src/Tools/Graphics/GraphicTools.cs"
+    },
+    {
+      "sha256": "C93E6C1A2D3AC4A06925DDFB477797DC2E03534B6C765042997DC38F64A91247",
+      "path": "src/Tools/McpToolAttribute.cs"
+    },
+    {
+      "sha256": "567E54700C6095ED68751CD142AD3904E1FC1DA61267DF341EB9134DD0577F53",
+      "path": "src/Tools/Reactions/ReactionTools.cs"
+    },
+    {
+      "sha256": "9D81C73262F086795E93AA7C11E54C2FD62FF5D6D20189DDBD861783E5852B14",
+      "path": "src/Tools/Solve/SolveTools.cs"
+    },
+    {
+      "sha256": "6AEAFE224A07CAC48525A6383E6E8F7DE6A7F528804157CD6A74B5A3D9035151",
+      "path": "src/Tools/Streams/StreamTools.cs"
+    },
+    {
+      "sha256": "AFED9D9C23A3429D4CBD8463C186325F06422417EA8DBC7FEF11AD17F008067F",
+      "path": "src/Tools/Thermo/ThermoTools.cs"
+    },
+    {
+      "sha256": "7A013F350D36BCD4B49B15DBEBF6AED3647F7F7AB0EF026597AF135C8BCA9F4E",
+      "path": "src/Tools/ToolRegistry.cs"
+    },
+    {
+      "sha256": "A33F16D7183377D368C209C62F286DB4B6480E1DED8B7EFB8043D3D342A82E56",
+      "path": "src/Tools/UnitOps/UnitOpTools.cs"
+    },
+    {
+      "sha256": "31A8AEBB8D8C34603A03397BC9064B066760C01210A8DADE8528A538F8116A27",
+      "path": "src/Transport/HttpSseTransport.cs"
+    },
+    {
+      "sha256": "4747D7E35FE093D9DE238B5DD041BBF555A6A0CB0CBF2B6412B512DF7B3AAEBC",
+      "path": "src/Transport/ITransport.cs"
+    },
+    {
+      "sha256": "ED1B25443A651B6C97C009DCD4C61627A2354DDE24CF017EDA20B3B727DDC27B",
+      "path": "src/Transport/StdioTransport.cs"
+    }
+  ],
+  "ref": "v10.2.14",
+  "upstream": "https://github.com/DanWBR/dwsim10",
+  "upstream_commit": "2c374d3aaac00964b4abc5377257ebeee0327fbc"
+}

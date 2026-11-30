@@ -1,0 +1,15 @@
+Local packaging patch applied on 6 November 2026
+
+Upstream: DanWBR/dwsim10, v10.2.14
+File: tools/DWSIM.MCPServer/Program.cs
+Location: start of Program.Main, before culture setup and stdout capture.
+
+Added:
+    // Local packaging patch: JSON-RPC pipes must use UTF-8 on Windows.
+    Console.InputEncoding = new System.Text.UTF8Encoding(false);
+    Console.OutputEncoding = new System.Text.UTF8Encoding(false);
+
+Reason: the upstream executable can emit Windows-code-page bytes through
+redirected stdout. A strict UTF-8 JSON-RPC client then fails while reading
+non-ASCII property-package names. This patch fixes stream encoding only.
+The underlying DWSIM simulation engine and MCP tool logic remain unchanged.

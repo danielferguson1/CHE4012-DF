@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+runtime/
+downloads/
+build/
+.build/
+config.json
+runs/
+sessions/
+*.log
+tests/test_output/
+.env

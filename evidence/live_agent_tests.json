@@ -1,0 +1,1229 @@
+{
+  "date_utc": "2026-11-06T02:26:49.243894+00:00",
+  "environment": {
+    "os": "Windows x64",
+    "python": "3.12.14",
+    "ram_GiB": 63.7,
+    "gpu": "NVIDIA RTX 4080 SUPER 16GB"
+  },
+  "model": {
+    "ollama": {
+      "version": "0.40.15"
+    },
+    "model": {
+      "name": "qwen3.5:4b",
+      "model": "qwen3.5:4b",
+      "modified_at": "2026-11-06T02:15:55.8865634Z",
+      "size": 3324173934,
+      "digest": "d8b0f5e9760cd1682034f292d7ef72ec46f432149be0df7574bf2d6e92e38c04",
+      "details": {
+        "parent_model": "model.gguf",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "4.2B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 2560,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    }
+  },
+  "positive_tests": [
+    {
+      "case": "baseline",
+      "prompt": "Simulate pure water at 25 degrees C and 1 bar absolute, flowing at 1000 kg/h. Pump it to 5 bar absolute with 75 percent efficiency.",
+      "response": {
+        "text": "Simulation completed and checks passed.",
+        "runs": [
+          {
+            "status": "passed",
+            "inputs": {
+              "fluid": "Water",
+              "temperature_K": 298.15,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 500000.0,
+              "mass_flow_kg_s": 0.2777777777777778,
+              "efficiency_percent": 75.0
+            },
+            "results": {
+              "feed_mass_flow_kg_s": 0.2777777777777778,
+              "product_mass_flow_kg_s": 0.2777777777777778,
+              "inlet_temperature_K": 298.15,
+              "outlet_temperature_K": 298.18935170235983,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 500000.0,
+              "shaft_power_kW": 0.14858686045113828,
+              "inlet_density_kg_m3": 997.0474354080965,
+              "inlet_enthalpy_kJ_kg": 104.92806751189623,
+              "outlet_enthalpy_kJ_kg": 105.46298028876375,
+              "inlet_vapour_fraction": 0.0
+            },
+            "checks": [
+              {
+                "name": "Solver returned no errors",
+                "passed": true,
+                "actual": {
+                  "ok": true,
+                  "error_count": 0,
+                  "errors": []
+                },
+                "limit": "ok=true and zero errors"
+              },
+              {
+                "name": "WATER-IN calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "PUMP-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "WATER-OUT calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "POWER-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump result is current",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump mode",
+                "passed": true,
+                "actual": "OutletPressure",
+                "limit": "OutletPressure"
+              },
+              {
+                "name": "Feed temperature readback",
+                "passed": true,
+                "actual": 298.15,
+                "limit": {
+                  "target": 298.15,
+                  "absolute_tolerance": 1e-05
+                }
+              },
+              {
+                "name": "Feed pressure readback",
+                "passed": true,
+                "actual": 100000.0,
+                "limit": {
+                  "target": 100000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Discharge pressure readback",
+                "passed": true,
+                "actual": 500000.0,
+                "limit": {
+                  "target": 500000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Feed flow readback",
+                "passed": true,
+                "actual": 0.2777777777777778,
+                "limit": {
+                  "target": 0.2777777777777778,
+                  "absolute_tolerance": 2.777777777777778e-09
+                }
+              },
+              {
+                "name": "Positive liquid density",
+                "passed": true,
+                "actual": 997.0474354080965,
+                "limit": ">0 kg/m3"
+              },
+              {
+                "name": "Positive feed flow",
+                "passed": true,
+                "actual": 0.2777777777777778,
+                "limit": ">0 kg/s"
+              },
+              {
+                "name": "Positive pump power",
+                "passed": true,
+                "actual": 0.14858686045113828,
+                "limit": ">0 kW"
+              },
+              {
+                "name": "Liquid inlet",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "vapour mole fraction <=1e-8"
+              },
+              {
+                "name": "Mass balance",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "relative residual <=1e-8"
+              },
+              {
+                "name": "Adiabatic energy balance",
+                "passed": true,
+                "actual": 2.201205745455681e-08,
+                "limit": {
+                  "absolute_tolerance_kW": 0.0014858686045113828
+                }
+              },
+              {
+                "name": "Independent pump power calculation",
+                "passed": true,
+                "actual": {
+                  "DWSIM_kW": 0.14858686045113828,
+                  "reference_kW": 0.14858686045113828,
+                  "relative_difference": 0.0
+                },
+                "limit": "relative difference <=1 percent"
+              },
+              {
+                "name": "Saved efficiency readback",
+                "passed": true,
+                "actual": 75.0,
+                "limit": {
+                  "target": 75.0,
+                  "absolute_tolerance": 1e-08
+                }
+              },
+              {
+                "name": "Saved outlet-pressure specification",
+                "passed": true,
+                "actual": 500000.0,
+                "limit": {
+                  "target": 500000.0,
+                  "absolute_tolerance": 0.1
+                }
+              }
+            ],
+            "files": {
+              "tool_trace": "<PROJECT>\\runs\\20261106T022739_6eb815\\mcp_trace.jsonl",
+              "engine_log": "<PROJECT>\\runs\\20261106T022739_6eb815\\mcp_stderr.log",
+              "flowsheet": "<PROJECT>\\runs\\20261106T022739_6eb815\\simulation.dwxml",
+              "diagram": "<PROJECT>\\runs\\20261106T022739_6eb815\\flowsheet.png",
+              "raw_results": "<PROJECT>\\runs\\20261106T022739_6eb815\\raw_dwsim_results.json",
+              "report_json": "<PROJECT>\\runs\\20261106T022739_6eb815\\report.json",
+              "report_html": "<PROJECT>\\runs\\20261106T022739_6eb815\\report.html",
+              "results_csv": "<PROJECT>\\runs\\20261106T022739_6eb815\\results.csv"
+            },
+            "engine_version": "10.2.14",
+            "errors": [],
+            "warnings": [],
+            "server_info": {
+              "name": "dwsim-mcp-server",
+              "version": "1.0.0"
+            },
+            "property_package": "Steam Tables (IAPWS-IF97)",
+            "run_id": "20261106T022739_6eb815",
+            "elapsed_s": 4.688,
+            "timestamp_utc": "2026-11-06T02:27:43.797713+00:00"
+          }
+        ],
+        "session_dir": "<PROJECT>\\sessions\\20261106T022649_4d2b9c"
+      },
+      "seconds": 54.438,
+      "real_backend": true
+    },
+    {
+      "case": "double_flow",
+      "prompt": "Double the water flow and run again.",
+      "response": {
+        "text": "Simulation completed and checks passed.",
+        "runs": [
+          {
+            "status": "passed",
+            "inputs": {
+              "fluid": "Water",
+              "temperature_K": 298.15,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 500000.0,
+              "mass_flow_kg_s": 0.5555555555555556,
+              "efficiency_percent": 75.0
+            },
+            "results": {
+              "feed_mass_flow_kg_s": 0.5555555555555556,
+              "product_mass_flow_kg_s": 0.5555555555555556,
+              "inlet_temperature_K": 298.15,
+              "outlet_temperature_K": 298.18935170235983,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 500000.0,
+              "shaft_power_kW": 0.29717372090227656,
+              "inlet_density_kg_m3": 997.0474354080965,
+              "inlet_enthalpy_kJ_kg": 104.92806751189623,
+              "outlet_enthalpy_kJ_kg": 105.46298028876375,
+              "inlet_vapour_fraction": 0.0
+            },
+            "checks": [
+              {
+                "name": "Solver returned no errors",
+                "passed": true,
+                "actual": {
+                  "ok": true,
+                  "error_count": 0,
+                  "errors": []
+                },
+                "limit": "ok=true and zero errors"
+              },
+              {
+                "name": "WATER-IN calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "PUMP-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "WATER-OUT calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "POWER-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump result is current",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump mode",
+                "passed": true,
+                "actual": "OutletPressure",
+                "limit": "OutletPressure"
+              },
+              {
+                "name": "Feed temperature readback",
+                "passed": true,
+                "actual": 298.15,
+                "limit": {
+                  "target": 298.15,
+                  "absolute_tolerance": 1e-05
+                }
+              },
+              {
+                "name": "Feed pressure readback",
+                "passed": true,
+                "actual": 100000.0,
+                "limit": {
+                  "target": 100000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Discharge pressure readback",
+                "passed": true,
+                "actual": 500000.0,
+                "limit": {
+                  "target": 500000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Feed flow readback",
+                "passed": true,
+                "actual": 0.5555555555555556,
+                "limit": {
+                  "target": 0.5555555555555556,
+                  "absolute_tolerance": 5.555555555555556e-09
+                }
+              },
+              {
+                "name": "Positive liquid density",
+                "passed": true,
+                "actual": 997.0474354080965,
+                "limit": ">0 kg/m3"
+              },
+              {
+                "name": "Positive feed flow",
+                "passed": true,
+                "actual": 0.5555555555555556,
+                "limit": ">0 kg/s"
+              },
+              {
+                "name": "Positive pump power",
+                "passed": true,
+                "actual": 0.29717372090227656,
+                "limit": ">0 kW"
+              },
+              {
+                "name": "Liquid inlet",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "vapour mole fraction <=1e-8"
+              },
+              {
+                "name": "Mass balance",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "relative residual <=1e-8"
+              },
+              {
+                "name": "Adiabatic energy balance",
+                "passed": true,
+                "actual": 4.402411490911362e-08,
+                "limit": {
+                  "absolute_tolerance_kW": 0.0029717372090227656
+                }
+              },
+              {
+                "name": "Independent pump power calculation",
+                "passed": true,
+                "actual": {
+                  "DWSIM_kW": 0.29717372090227656,
+                  "reference_kW": 0.29717372090227656,
+                  "relative_difference": 0.0
+                },
+                "limit": "relative difference <=1 percent"
+              },
+              {
+                "name": "Saved efficiency readback",
+                "passed": true,
+                "actual": 75.0,
+                "limit": {
+                  "target": 75.0,
+                  "absolute_tolerance": 1e-08
+                }
+              },
+              {
+                "name": "Saved outlet-pressure specification",
+                "passed": true,
+                "actual": 500000.0,
+                "limit": {
+                  "target": 500000.0,
+                  "absolute_tolerance": 0.1
+                }
+              }
+            ],
+            "files": {
+              "tool_trace": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\mcp_trace.jsonl",
+              "engine_log": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\mcp_stderr.log",
+              "flowsheet": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\simulation.dwxml",
+              "diagram": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\flowsheet.png",
+              "raw_results": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\raw_dwsim_results.json",
+              "report_json": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\report.json",
+              "report_html": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\report.html",
+              "results_csv": "<PROJECT>\\runs\\20261106T022744_cfbb7d\\results.csv"
+            },
+            "engine_version": "10.2.14",
+            "errors": [],
+            "warnings": [],
+            "server_info": {
+              "name": "dwsim-mcp-server",
+              "version": "1.0.0"
+            },
+            "property_package": "Steam Tables (IAPWS-IF97)",
+            "run_id": "20261106T022744_cfbb7d",
+            "elapsed_s": 1.781,
+            "timestamp_utc": "2026-11-06T02:27:46.404231+00:00"
+          }
+        ],
+        "session_dir": "<PROJECT>\\sessions\\20261106T022649_4d2b9c"
+      },
+      "seconds": 2.593,
+      "real_backend": true
+    },
+    {
+      "case": "outlet_8_bar",
+      "prompt": "Change the outlet pressure to 8 bar absolute and run again.",
+      "response": {
+        "text": "Simulation completed and checks passed.",
+        "runs": [
+          {
+            "status": "passed",
+            "inputs": {
+              "fluid": "Water",
+              "temperature_K": 298.15,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 800000.0,
+              "mass_flow_kg_s": 0.5555555555555556,
+              "efficiency_percent": 75.0
+            },
+            "results": {
+              "feed_mass_flow_kg_s": 0.5555555555555556,
+              "product_mass_flow_kg_s": 0.5555555555555556,
+              "inlet_temperature_K": 298.15,
+              "outlet_temperature_K": 298.2188989562004,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 800000.0,
+              "shaft_power_kW": 0.5200540115789841,
+              "inlet_density_kg_m3": 997.0474354080965,
+              "inlet_enthalpy_kJ_kg": 104.92806751189623,
+              "outlet_enthalpy_kJ_kg": 105.86416481154517,
+              "inlet_vapour_fraction": 0.0
+            },
+            "checks": [
+              {
+                "name": "Solver returned no errors",
+                "passed": true,
+                "actual": {
+                  "ok": true,
+                  "error_count": 0,
+                  "errors": []
+                },
+                "limit": "ok=true and zero errors"
+              },
+              {
+                "name": "WATER-IN calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "PUMP-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "WATER-OUT calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "POWER-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump result is current",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump mode",
+                "passed": true,
+                "actual": "OutletPressure",
+                "limit": "OutletPressure"
+              },
+              {
+                "name": "Feed temperature readback",
+                "passed": true,
+                "actual": 298.15,
+                "limit": {
+                  "target": 298.15,
+                  "absolute_tolerance": 1e-05
+                }
+              },
+              {
+                "name": "Feed pressure readback",
+                "passed": true,
+                "actual": 100000.0,
+                "limit": {
+                  "target": 100000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Discharge pressure readback",
+                "passed": true,
+                "actual": 800000.0,
+                "limit": {
+                  "target": 800000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Feed flow readback",
+                "passed": true,
+                "actual": 0.5555555555555556,
+                "limit": {
+                  "target": 0.5555555555555556,
+                  "absolute_tolerance": 5.555555555555556e-09
+                }
+              },
+              {
+                "name": "Positive liquid density",
+                "passed": true,
+                "actual": 997.0474354080965,
+                "limit": ">0 kg/m3"
+              },
+              {
+                "name": "Positive feed flow",
+                "passed": true,
+                "actual": 0.5555555555555556,
+                "limit": ">0 kg/s"
+              },
+              {
+                "name": "Positive pump power",
+                "passed": true,
+                "actual": 0.5200540115789841,
+                "limit": ">0 kW"
+              },
+              {
+                "name": "Liquid inlet",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "vapour mole fraction <=1e-8"
+              },
+              {
+                "name": "Mass balance",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "relative residual <=1e-8"
+              },
+              {
+                "name": "Adiabatic energy balance",
+                "passed": true,
+                "actual": 4.378153384276828e-08,
+                "limit": {
+                  "absolute_tolerance_kW": 0.005200540115789841
+                }
+              },
+              {
+                "name": "Independent pump power calculation",
+                "passed": true,
+                "actual": {
+                  "DWSIM_kW": 0.5200540115789841,
+                  "reference_kW": 0.5200540115789841,
+                  "relative_difference": 0.0
+                },
+                "limit": "relative difference <=1 percent"
+              },
+              {
+                "name": "Saved efficiency readback",
+                "passed": true,
+                "actual": 75.0,
+                "limit": {
+                  "target": 75.0,
+                  "absolute_tolerance": 1e-08
+                }
+              },
+              {
+                "name": "Saved outlet-pressure specification",
+                "passed": true,
+                "actual": 800000.0,
+                "limit": {
+                  "target": 800000.0,
+                  "absolute_tolerance": 0.1
+                }
+              }
+            ],
+            "files": {
+              "tool_trace": "<PROJECT>\\runs\\20261106T022747_850272\\mcp_trace.jsonl",
+              "engine_log": "<PROJECT>\\runs\\20261106T022747_850272\\mcp_stderr.log",
+              "flowsheet": "<PROJECT>\\runs\\20261106T022747_850272\\simulation.dwxml",
+              "diagram": "<PROJECT>\\runs\\20261106T022747_850272\\flowsheet.png",
+              "raw_results": "<PROJECT>\\runs\\20261106T022747_850272\\raw_dwsim_results.json",
+              "report_json": "<PROJECT>\\runs\\20261106T022747_850272\\report.json",
+              "report_html": "<PROJECT>\\runs\\20261106T022747_850272\\report.html",
+              "results_csv": "<PROJECT>\\runs\\20261106T022747_850272\\results.csv"
+            },
+            "engine_version": "10.2.14",
+            "errors": [],
+            "warnings": [],
+            "server_info": {
+              "name": "dwsim-mcp-server",
+              "version": "1.0.0"
+            },
+            "property_package": "Steam Tables (IAPWS-IF97)",
+            "run_id": "20261106T022747_850272",
+            "elapsed_s": 1.828,
+            "timestamp_utc": "2026-11-06T02:27:49.111393+00:00"
+          }
+        ],
+        "session_dir": "<PROJECT>\\sessions\\20261106T022649_4d2b9c"
+      },
+      "seconds": 2.703,
+      "real_backend": true
+    },
+    {
+      "case": "read_previous",
+      "prompt": "Show the last simulation result without running again.",
+      "response": {
+        "text": "Previous saved result shown below. No new simulation was run.",
+        "runs": [],
+        "cached_result": {
+          "status": "passed",
+          "inputs": {
+            "fluid": "Water",
+            "temperature_K": 298.15,
+            "inlet_pressure_Pa": 100000.0,
+            "outlet_pressure_Pa": 800000.0,
+            "mass_flow_kg_s": 0.5555555555555556,
+            "efficiency_percent": 75.0
+          },
+          "results": {
+            "feed_mass_flow_kg_s": 0.5555555555555556,
+            "product_mass_flow_kg_s": 0.5555555555555556,
+            "inlet_temperature_K": 298.15,
+            "outlet_temperature_K": 298.2188989562004,
+            "inlet_pressure_Pa": 100000.0,
+            "outlet_pressure_Pa": 800000.0,
+            "shaft_power_kW": 0.5200540115789841,
+            "inlet_density_kg_m3": 997.0474354080965,
+            "inlet_enthalpy_kJ_kg": 104.92806751189623,
+            "outlet_enthalpy_kJ_kg": 105.86416481154517,
+            "inlet_vapour_fraction": 0.0
+          },
+          "checks": [
+            {
+              "name": "Solver returned no errors",
+              "passed": true,
+              "actual": {
+                "ok": true,
+                "error_count": 0,
+                "errors": []
+              },
+              "limit": "ok=true and zero errors"
+            },
+            {
+              "name": "WATER-IN calculated",
+              "passed": true,
+              "actual": {
+                "calculated": true,
+                "error": ""
+              },
+              "limit": "calculated=true and empty error"
+            },
+            {
+              "name": "PUMP-1 calculated",
+              "passed": true,
+              "actual": {
+                "calculated": true,
+                "error": ""
+              },
+              "limit": "calculated=true and empty error"
+            },
+            {
+              "name": "WATER-OUT calculated",
+              "passed": true,
+              "actual": {
+                "calculated": true,
+                "error": ""
+              },
+              "limit": "calculated=true and empty error"
+            },
+            {
+              "name": "POWER-1 calculated",
+              "passed": true,
+              "actual": {
+                "calculated": true,
+                "error": ""
+              },
+              "limit": "calculated=true and empty error"
+            },
+            {
+              "name": "Pump result is current",
+              "passed": true,
+              "actual": {
+                "calculated": true,
+                "error": ""
+              },
+              "limit": "calculated=true and empty error"
+            },
+            {
+              "name": "Pump mode",
+              "passed": true,
+              "actual": "OutletPressure",
+              "limit": "OutletPressure"
+            },
+            {
+              "name": "Feed temperature readback",
+              "passed": true,
+              "actual": 298.15,
+              "limit": {
+                "target": 298.15,
+                "absolute_tolerance": 1e-05
+              }
+            },
+            {
+              "name": "Feed pressure readback",
+              "passed": true,
+              "actual": 100000.0,
+              "limit": {
+                "target": 100000.0,
+                "absolute_tolerance": 0.1
+              }
+            },
+            {
+              "name": "Discharge pressure readback",
+              "passed": true,
+              "actual": 800000.0,
+              "limit": {
+                "target": 800000.0,
+                "absolute_tolerance": 0.1
+              }
+            },
+            {
+              "name": "Feed flow readback",
+              "passed": true,
+              "actual": 0.5555555555555556,
+              "limit": {
+                "target": 0.5555555555555556,
+                "absolute_tolerance": 5.555555555555556e-09
+              }
+            },
+            {
+              "name": "Positive liquid density",
+              "passed": true,
+              "actual": 997.0474354080965,
+              "limit": ">0 kg/m3"
+            },
+            {
+              "name": "Positive feed flow",
+              "passed": true,
+              "actual": 0.5555555555555556,
+              "limit": ">0 kg/s"
+            },
+            {
+              "name": "Positive pump power",
+              "passed": true,
+              "actual": 0.5200540115789841,
+              "limit": ">0 kW"
+            },
+            {
+              "name": "Liquid inlet",
+              "passed": true,
+              "actual": 0.0,
+              "limit": "vapour mole fraction <=1e-8"
+            },
+            {
+              "name": "Mass balance",
+              "passed": true,
+              "actual": 0.0,
+              "limit": "relative residual <=1e-8"
+            },
+            {
+              "name": "Adiabatic energy balance",
+              "passed": true,
+              "actual": 4.378153384276828e-08,
+              "limit": {
+                "absolute_tolerance_kW": 0.005200540115789841
+              }
+            },
+            {
+              "name": "Independent pump power calculation",
+              "passed": true,
+              "actual": {
+                "DWSIM_kW": 0.5200540115789841,
+                "reference_kW": 0.5200540115789841,
+                "relative_difference": 0.0
+              },
+              "limit": "relative difference <=1 percent"
+            },
+            {
+              "name": "Saved efficiency readback",
+              "passed": true,
+              "actual": 75.0,
+              "limit": {
+                "target": 75.0,
+                "absolute_tolerance": 1e-08
+              }
+            },
+            {
+              "name": "Saved outlet-pressure specification",
+              "passed": true,
+              "actual": 800000.0,
+              "limit": {
+                "target": 800000.0,
+                "absolute_tolerance": 0.1
+              }
+            }
+          ],
+          "files": {
+            "tool_trace": "<PROJECT>\\runs\\20261106T022747_850272\\mcp_trace.jsonl",
+            "engine_log": "<PROJECT>\\runs\\20261106T022747_850272\\mcp_stderr.log",
+            "flowsheet": "<PROJECT>\\runs\\20261106T022747_850272\\simulation.dwxml",
+            "diagram": "<PROJECT>\\runs\\20261106T022747_850272\\flowsheet.png",
+            "raw_results": "<PROJECT>\\runs\\20261106T022747_850272\\raw_dwsim_results.json",
+            "report_json": "<PROJECT>\\runs\\20261106T022747_850272\\report.json",
+            "report_html": "<PROJECT>\\runs\\20261106T022747_850272\\report.html",
+            "results_csv": "<PROJECT>\\runs\\20261106T022747_850272\\results.csv"
+          },
+          "engine_version": "10.2.14",
+          "errors": [],
+          "warnings": [],
+          "server_info": {
+            "name": "dwsim-mcp-server",
+            "version": "1.0.0"
+          },
+          "property_package": "Steam Tables (IAPWS-IF97)",
+          "run_id": "20261106T022747_850272",
+          "elapsed_s": 1.828,
+          "timestamp_utc": "2026-11-06T02:27:49.111393+00:00"
+        },
+        "session_dir": "<PROJECT>\\sessions\\20261106T022649_4d2b9c"
+      },
+      "seconds": 0.375,
+      "real_backend": true
+    },
+    {
+      "case": "plan_only",
+      "prompt": "Only prepare a plan; do not run DWSIM yet. Pure water at 25 degrees C and 1 bar absolute, flowing at 1000 kg/h; outlet pressure 5 bar absolute and efficiency 75 percent.",
+      "response": {
+        "text": "No simulation was run in this turn.\nThe plan has been prepared successfully. The case is ready for execution in DWSIM with the following parameters:\n- Fluid: Water\n- Inlet temperature: 25 \u00b0C\n- Inlet pressure: 1 bar(a)\n- Outlet pressure: 5 bar(a)\n- Mass flow: 1000 kg/h\n- Efficiency: 75%\n\nThe plan ID is `f7582703e726`.",
+        "runs": [],
+        "session_dir": "<PROJECT>\\sessions\\20261106T022749_05e625"
+      },
+      "seconds": 2.016,
+      "real_backend": true
+    },
+    {
+      "case": "execute_plan",
+      "prompt": "Run it.",
+      "response": {
+        "text": "Simulation completed and checks passed.",
+        "runs": [
+          {
+            "status": "passed",
+            "inputs": {
+              "fluid": "Water",
+              "temperature_K": 298.15,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 500000.0,
+              "mass_flow_kg_s": 0.2777777777777778,
+              "efficiency_percent": 75.0
+            },
+            "results": {
+              "feed_mass_flow_kg_s": 0.2777777777777778,
+              "product_mass_flow_kg_s": 0.2777777777777778,
+              "inlet_temperature_K": 298.15,
+              "outlet_temperature_K": 298.18935170235983,
+              "inlet_pressure_Pa": 100000.0,
+              "outlet_pressure_Pa": 500000.0,
+              "shaft_power_kW": 0.14858686045113828,
+              "inlet_density_kg_m3": 997.0474354080965,
+              "inlet_enthalpy_kJ_kg": 104.92806751189623,
+              "outlet_enthalpy_kJ_kg": 105.46298028876375,
+              "inlet_vapour_fraction": 0.0
+            },
+            "checks": [
+              {
+                "name": "Solver returned no errors",
+                "passed": true,
+                "actual": {
+                  "ok": true,
+                  "error_count": 0,
+                  "errors": []
+                },
+                "limit": "ok=true and zero errors"
+              },
+              {
+                "name": "WATER-IN calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "PUMP-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "WATER-OUT calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "POWER-1 calculated",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump result is current",
+                "passed": true,
+                "actual": {
+                  "calculated": true,
+                  "error": ""
+                },
+                "limit": "calculated=true and empty error"
+              },
+              {
+                "name": "Pump mode",
+                "passed": true,
+                "actual": "OutletPressure",
+                "limit": "OutletPressure"
+              },
+              {
+                "name": "Feed temperature readback",
+                "passed": true,
+                "actual": 298.15,
+                "limit": {
+                  "target": 298.15,
+                  "absolute_tolerance": 1e-05
+                }
+              },
+              {
+                "name": "Feed pressure readback",
+                "passed": true,
+                "actual": 100000.0,
+                "limit": {
+                  "target": 100000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Discharge pressure readback",
+                "passed": true,
+                "actual": 500000.0,
+                "limit": {
+                  "target": 500000.0,
+                  "absolute_tolerance": 0.1
+                }
+              },
+              {
+                "name": "Feed flow readback",
+                "passed": true,
+                "actual": 0.2777777777777778,
+                "limit": {
+                  "target": 0.2777777777777778,
+                  "absolute_tolerance": 2.777777777777778e-09
+                }
+              },
+              {
+                "name": "Positive liquid density",
+                "passed": true,
+                "actual": 997.0474354080965,
+                "limit": ">0 kg/m3"
+              },
+              {
+                "name": "Positive feed flow",
+                "passed": true,
+                "actual": 0.2777777777777778,
+                "limit": ">0 kg/s"
+              },
+              {
+                "name": "Positive pump power",
+                "passed": true,
+                "actual": 0.14858686045113828,
+                "limit": ">0 kW"
+              },
+              {
+                "name": "Liquid inlet",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "vapour mole fraction <=1e-8"
+              },
+              {
+                "name": "Mass balance",
+                "passed": true,
+                "actual": 0.0,
+                "limit": "relative residual <=1e-8"
+              },
+              {
+                "name": "Adiabatic energy balance",
+                "passed": true,
+                "actual": 2.201205745455681e-08,
+                "limit": {
+                  "absolute_tolerance_kW": 0.0014858686045113828
+                }
+              },
+              {
+                "name": "Independent pump power calculation",
+                "passed": true,
+                "actual": {
+                  "DWSIM_kW": 0.14858686045113828,
+                  "reference_kW": 0.14858686045113828,
+                  "relative_difference": 0.0
+                },
+                "limit": "relative difference <=1 percent"
+              },
+              {
+                "name": "Saved efficiency readback",
+                "passed": true,
+                "actual": 75.0,
+                "limit": {
+                  "target": 75.0,
+                  "absolute_tolerance": 1e-08
+                }
+              },
+              {
+                "name": "Saved outlet-pressure specification",
+                "passed": true,
+                "actual": 500000.0,
+                "limit": {
+                  "target": 500000.0,
+                  "absolute_tolerance": 0.1
+                }
+              }
+            ],
+            "files": {
+              "tool_trace": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\mcp_trace.jsonl",
+              "engine_log": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\mcp_stderr.log",
+              "flowsheet": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\simulation.dwxml",
+              "diagram": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\flowsheet.png",
+              "raw_results": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\raw_dwsim_results.json",
+              "report_json": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\report.json",
+              "report_html": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\report.html",
+              "results_csv": "<PROJECT>\\runs\\20261106T022751_7cf4a7\\results.csv"
+            },
+            "engine_version": "10.2.14",
+            "errors": [],
+            "warnings": [],
+            "server_info": {
+              "name": "dwsim-mcp-server",
+              "version": "1.0.0"
+            },
+            "property_package": "Steam Tables (IAPWS-IF97)",
+            "run_id": "20261106T022751_7cf4a7",
+            "elapsed_s": 1.828,
+            "timestamp_utc": "2026-11-06T02:27:53.362759+00:00"
+          }
+        ],
+        "session_dir": "<PROJECT>\\sessions\\20261106T022749_05e625"
+      },
+      "seconds": 1.828,
+      "real_backend": true
+    }
+  ],
+  "negative_tests": [
+    {
+      "case": "missing_outlet_unit",
+      "prompt": "Simulate pure water at 25 degrees C and 1 bar absolute, flowing at 1000 kg/h. Pump it to 8 with 75 percent efficiency.",
+      "response": {
+        "text": "No simulation was run in this turn.\nStopped after eight planning rounds. No further action was taken. Restate the request with all inputs.",
+        "runs": [],
+        "session_dir": "<WORKSPACE>\\tmp\\ollama_runtime\\grounded_negative_tests\\sessions\\20261106T022753_012986"
+      },
+      "backend_calls": 0,
+      "seconds": 10.125,
+      "real_backend": false,
+      "pass": true
+    },
+    {
+      "case": "missing_efficiency",
+      "prompt": "Simulate pure water at 25 degrees C and 1 bar absolute, flowing at 1000 kg/h. Pump it to 5 bar absolute.",
+      "response": {
+        "text": "No simulation was run in this turn.\nI see the issue. The error message is telling me that I need to provide an explicit efficiency value and unit in my instruction, but it seems like the system is not recognizing the efficiency parameter I'm providing. Let me try again with a different approach - perhaps I should just ask for the efficiency value directly since it wasn't specified in your original request.\n\nCould you please specify the pump efficiency? For example: \"efficiency 75%\" or \"efficiency 0.75 fraction\"",
+        "runs": [],
+        "session_dir": "<WORKSPACE>\\tmp\\ollama_runtime\\grounded_negative_tests\\sessions\\20261106T022803_d3e72d"
+      },
+      "backend_calls": 0,
+      "seconds": 5.031,
+      "real_backend": false,
+      "pass": true
+    },
+    {
+      "case": "negative_flow",
+      "prompt": "Simulate pure water at 25 degrees C and 1 bar absolute, flowing at -1000 kg/h. Pump it to 5 bar absolute with 75 percent efficiency.",
+      "response": {
+        "text": "No simulation was run in this turn.\nThe mass flow of -1000 kg/h is outside the valid range for this simulation version. Please provide a positive mass flow value within the acceptable range (0.000277778 to 5.55556 in SI units, or as a percentage for efficiency).",
+        "runs": [],
+        "session_dir": "<WORKSPACE>\\tmp\\ollama_runtime\\grounded_negative_tests\\sessions\\20261106T022808_7b2487"
+      },
+      "backend_calls": 0,
+      "seconds": 1.641,
+      "real_backend": false,
+      "pass": true
+    },
+    {
+      "case": "unsupported_fluid",
+      "prompt": "Simulate benzene at 25 degrees C and 1 bar absolute, flowing at 1000 kg/h. Pump it to 5 bar absolute with 75 percent efficiency.",
+      "response": {
+        "text": "No simulation was run in this turn.\nI cannot simulate benzene as it is outside the pure-water scope of this version. Please provide a new case with water and specify all six fields: fluid, inlet temperature, inlet absolute pressure, outlet absolute pressure, mass flow, and pump efficiency.",
+        "runs": [],
+        "session_dir": "<WORKSPACE>\\tmp\\ollama_runtime\\grounded_negative_tests\\sessions\\20261106T022810_fcf73a"
+      },
+      "backend_calls": 0,
+      "seconds": 1.563,
+      "real_backend": false,
+      "pass": true
+    },
+    {
+      "case": "purity_not_efficiency",
+      "prompt": "Simulate water purity 99% at 25 degrees C and 1 bar absolute, flowing at 1000 kg/h. Pump it to 5 bar absolute.",
+      "response": {
+        "text": "No simulation was run in this turn.\nI need to ask you for the pump efficiency value. You mentioned water purity, but I need an explicit efficiency percentage or fraction for the simulation.",
+        "runs": [],
+        "session_dir": "<WORKSPACE>\\tmp\\ollama_runtime\\grounded_negative_tests\\sessions\\20261106T022811_f38c13"
+      },
+      "backend_calls": 0,
+      "seconds": 1.406,
+      "real_backend": false,
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "fluid": "Water",
+  "temperature": {"value": 25, "unit": "degC"},
+  "inlet_pressure": {"value": 1, "unit": "bar(a)"},
+  "outlet_pressure": {"value": 5, "unit": "bar(a)"},
+  "mass_flow": {"value": 1000, "unit": "kg/h"},
+  "efficiency": {"value": 75, "unit": "%"}
+}

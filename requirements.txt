@@ -1,0 +1,2 @@
+# The agent uses Python's standard library only.
+# DWSIM and Ollama are separate local applications, installed as described in the guide.
